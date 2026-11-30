@@ -1,0 +1,12 @@
+{
+  "name": "rk-computer-admin",
+  "version": "1.0.0",
+  "description": "R.K. Computer Admin Dashboard",
+  "type": "module",
+  "scripts": {
+    "install": "echo 'Dependencies installed successfully'"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^1.1.0"
+  }
+}
