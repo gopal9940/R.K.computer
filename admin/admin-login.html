@@ -333,8 +333,8 @@ const store = {
 };
 const fmtDate = iso => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const initials = n => String(n || 'RK').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'RK';
-const currentFile = () => location.pathname.split('/').pop() || 'admin.html';
-const ADMIN_PAGES = ['admin.html', 'admin-orders.html', 'admin-products.html', 'admin-customers.html', 'admin-settings.html'];
+const currentFile = () => location.pathname.split('/').pop() || 'index.html';
+const ADMIN_PAGES = ['index.html', 'admin-orders.html', 'admin-products.html', 'admin-customers.html', 'admin-settings.html'];
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
 function toast(msg, type) {
@@ -940,7 +940,7 @@ function initSettings() {
 
 // ---------- login ----------
 function initLogin() {
-  if (Auth.isAuthed()) { location.replace('admin.html'); return; }
+  if (Auth.isAuthed()) { location.replace('index.html'); return; }
   const setup = !Auth.isSetup();
   $('#loginTitle').textContent = setup ? 'Create your owner password' : 'Sign in';
   $('#loginSub').textContent = setup ? 'First time here. Choose your name and a strong password for this admin.' : 'Enter your owner password to continue.';
@@ -948,7 +948,7 @@ function initLogin() {
   $('#loginBtn').textContent = setup ? 'Create password & enter' : 'Sign in';
   const form = $('#loginForm'), err = $('#loginErr'), pw = $('#pw'), btn = $('#loginBtn');
   const showErr = m => { err.textContent = m; err.hidden = false; };
-  const go = () => { const next = new URLSearchParams(location.search).get('next'); location.replace(ADMIN_PAGES.includes(next) ? next : 'admin.html'); };
+  const go = () => { const next = new URLSearchParams(location.search).get('next'); location.replace(ADMIN_PAGES.includes(next) ? next : 'index.html'); };
   let timer;
   const tickLock = () => {
     const rem = Auth.lockRemaining();
